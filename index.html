@@ -2,72 +2,272 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Как я провёл лето</title>  
+  <title>Как я провёл лето</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23922a8c'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z'/></svg>">
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Arial', sans-serif;
       margin: 0;
-      background: #f9f9ff;
-      color: #333;
-      scroll-behavior: smooth; /* плавная прокрутка */
+      background: #0a0a14;
+      color: #d8d8d8;
+      scroll-behavior: smooth;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(146, 42, 140, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(41, 128, 185, 0.1) 0%, transparent 40%);
     }
+    
     header {
-      background: linear-gradient(135deg, #4a90e2, #0077b6);
-      color: white;
-      padding: 60px 20px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e6e6e6;
+      padding: 80px 20px 60px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #922a8c;
     }
-    header h1 {
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff"/><circle cx="30" cy="30" r="0.5" fill="%23ffffff"/><circle cx="70" cy="70" r="0.7" fill="%23ffffff"/><circle cx="20" cy="80" r="0.8" fill="%23ffffff"/><circle cx="80" cy="20" r="0.6" fill="%23ffffff"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+    
+    .logo-container {
+      margin-bottom: 20px;
+    }
+    
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 15px;
+      background: linear-gradient(135deg, #922a8c 0%, #2980b9 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #e6e6e6;
+      box-shadow: 0 0 25px rgba(146, 42, 140, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .logo::before {
+      content: '⚔️';
       font-size: 40px;
-      margin: 0;
+      filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
     }
+    
+    .logo::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+      opacity: 0.3;
+    }
+    
+    header h1 {
+      font-size: 36px;
+      margin: 0;
+      color: #e6e6e6;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      letter-spacing: 1px;
+    }
+    
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #b8b8b8;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    
     nav {
       position: sticky;
       top: 0;
       display: flex;
       justify-content: center;
-      background: #333;
+      background: linear-gradient(to right, #1a1a2e, #16213e);
       z-index: 1000;
+      border-bottom: 2px solid #922a8c;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
     }
+    
     nav a {
-      color: white;
-      padding: 14px 20px;
+      color: #d8d8d8;
+      padding: 16px 24px;
       text-decoration: none;
       display: block;
-      transition: background 0.3s;
+      transition: all 0.3s ease;
+      position: relative;
+      font-weight: bold;
+      letter-spacing: 0.5px;
     }
-    nav a:hover, nav a.active {
-      background: #4a90e2;
+    
+    nav a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #922a8c, #2980b9);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
     }
+    
+    nav a:hover::before,
+    nav a.active::before {
+      width: 80%;
+    }
+    
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      background: rgba(146, 42, 140, 0.2);
+      text-shadow: 0 0 10px rgba(146, 42, 140, 0.8);
+    }
+    
     section {
       padding: 60px 20px;
       max-width: 900px;
       margin: auto;
+      background: rgba(26, 26, 46, 0.8);
+      border-radius: 12px;
+      margin-top: 30px;
+      margin-bottom: 30px;
+      border: 1px solid #33334d;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
     }
+    
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #922a8c, #2980b9);
+    }
+    
     h2 {
-      color: #4a90e2;
-      font-size: 28px;
-      margin-bottom: 20px;
+      color: #922a8c;
+      font-size: 32px;
+      margin-bottom: 25px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+      border-left: 4px solid #2980b9;
+      padding-left: 15px;
+      position: relative;
     }
+    
+    h2::after {
+      content: '✦';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #2980b9;
+      font-size: 24px;
+    }
+    
+    p {
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: #cccccc;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    
     section img {
       width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
       margin-top: 20px;
+      margin-bottom: 20px;
+      border: 2px solid #33334d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+    
+    section img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(146, 42, 140, 0.3);
+    }
+    
     footer {
-      background: #333;
-      color: white;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #b8b8b8;
       text-align: center;
-      padding: 20px;
-      margin-top: 30px;
+      padding: 30px 20px;
+      margin-top: 50px;
+      border-top: 3px solid #922a8c;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><defs><pattern id="footerGrain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff"/><circle cx="30" cy="30" r="0.5" fill="%23ffffff"/><circle cx="70" cy="70" r="0.7" fill="%23ffffff"/></pattern></defs><rect width="100" height="100" fill="url(%23footerGrain)"/></svg>');
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 60px 20px 40px;
+      }
+      
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+      
+      header h1 {
+        font-size: 28px;
+      }
+      
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav a {
+        padding: 12px 20px;
+      }
+      
+      section {
+        padding: 40px 15px;
+        margin: 20px 15px;
+      }
+      
+      h2 {
+        font-size: 26px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Как я провёл лето</h1>
-    <p>Аниме 🎬 | Работа 💻 | Поездки ✈️</p>
+    <div class="logo-container">
+      <div class="logo"></div>
+    </div>
+    <h1>Летние хроники</h1>
+    <p>Аниме 🎬 | Работа 💼 | Поездки 🌌</p>
   </header>
 
   <nav>
@@ -78,52 +278,57 @@
 
   <section id="Anime">
     <h2>Аниме</h2>
-    <p>Этим летом я посмотрел несколько интересных Аниме(Новые фильмы отстой мне не понравились).</p>
-	<h2>Убийцы гоблинов</h2>
-    <img src="https://static1.cbrimages.com/wordpress/wp-content/uploads/sharedimages/2024/08/goblin-slayer.jpg" alt="Постер">
-	<p>Убийца гоблинов-аниме про то что даже самая безполезная,легкая и скучная на первый вид работа может оказаться смертельно опастной и не каждый с ней справиться.</p>
-	<h2>Необъятный океа</h2>
-	<img src="https://avatars.dzeninfra.ru/get-zen_doc/3373607/pub_615c337a3b85ae7318059270_615c4f3106e20b6eca3a6729/scale_1200" alt="Постер">
-	<p>Необъятный океа-самое лучшее аниме на мой взгляд,оно про то что все невзгоды можно пройти со своими друзьями,и всё это приправельно отличными шутками(Смотреть в озвучке от Dream Cast).</p>
-	<h2>Токийский гуль</h2>
-	<img src="https://m.media-amazon.com/images/M/MV5BYzAwMjY0ZGQtZTM2NC00NzNiLWE5YjgtYWFiYzA2YjYxNDI1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Постер">
-	<p>Токийский гуль-многие его ненавидят из за большого хайпа над ним,но я считаю это нестореящая класика о том как вместе могут уживаться абсолютно два рахных мира.</p>
-	<h2>Дандадан</h2>
-	<img src="https://resizing.flixster.com/fcnIJcDFPsDt_HZTJkf01ZjSZKE=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvMzc0NDQ5NjAtYmIyNi00ZGIyLWEyNWEtODcwNjg3M2Q5MTk2LmpwZw==" alt="Постер">
-	<p>Дандадан-просто хорошее аниме про пришельцов и всякое сверхестественное.</p>
-	<h2>Рожденный в бездне</h2>
-	<img src="https://avatars.mds.yandex.net/i?id=dadbc26d3b8deed3b3d2bcfe29682bb4_l-5330388-images-thumbs&n=13" alt="Постер">
-	<p>Рожденный в бездне-аниме про тягу к неийзведанным вещам и про то как человек может преодалеть самые трудные преграды.</p>
+    <p>Этим летом я посмотрел несколько интересных Аниме (Новые фильмы отстой мне не понравились).</p>
+    
+    <h3>Убийцы гоблинов</h3>
+    <img src="https://static1.cbrimages.com/wordpress/wp-content/uploads/sharedimages/2024/08/goblin-slayer.jpg" alt="Постер Убийцы гоблинов">
+    <p>Убийца гоблинов - аниме про то что даже самая бесполезная, легкая и скучная на первый вид работа может оказаться смертельно опасной и не каждый с ней справиться.</p>
+    
+    <h3>Необъятный океан</h3>
+    <img src="https://avatars.dzeninfra.ru/get-zen_doc/3373607/pub_615c337a3b85ae7318059270_615c4f3106e20b6eca3a6729/scale_1200" alt="Постер Необъятный океан">
+    <p>Необъятный океан - самое лучшее аниме на мой взгляд, оно про то что все невзгоды можно пройти со своими друзьями, и всё это приправлено отличными шутками (Смотреть в озвучке от Dream Cast).</p>
+    
+    <h3>Токийский гуль</h3>
+    <img src="https://m.media-amazon.com/images/M/MV5BYzAwMjY0ZGQtZTM2NC00NzNiLWE5YjgtYWFiYzA2YjYxNDI1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Постер Токийский гуль">
+    <p>Токийский гуль - многие его ненавидят из-за большого хайпа над ним, но я считаю это нестареющая классика о том как вместе могут уживаться абсолютно два разных мира.</p>
+    
+    <h3>Дандадан</h3>
+    <img src="https://resizing.flixster.com/fcnIJcDFPsDt_HZTJkf01ZjSZKE=/ems.cHJkLWVtcy1acs1hc3NldHMvdHZzZXJpZXMvMzc0NDQ5NjAtYmIyNi00ZGIyLWEyNWEtODcwNjg3M2Q5MTk2LmpwZw==" alt="Постер Дандадан">
+    <p>Дандадан - просто хорошее аниме про пришельцов и всякое сверхъестественное.</p>
+    
+    <h3>Рожденный в бездне</h3>
+    <img src="https://avatars.mds.yandex.net/i?id=dadbc26d3b8deed3b3d2bcfe29682bb4_l-5330388-images-thumbs&n=13" alt="Постер Рожденный в бездне">
+    <p>Рожденный в бездне - аниме про тягу к неведомым вещам и про то как человек может преодолеть самые трудные преграды.</p>
   </section>
 
   <section id="trips">
     <h2>Работа</h2>
-    <p>Я работал не так много где но мне есть что рассказать и дать свою рецензию:).</p>
-	<h2>Склад Ламода</h2>
-    <img src="https://cdn0.youla.io/files/images/720_720_out/61/ab/61ab896857407f2d9b7ced92-1.jpg" alt="Работа">
-	<p>Самая тяжелая и неблагодарная работа за всё лето,мне хватило одного дня чтобы этого понять,12 часовая смена без малейшей возможности присесть,перерывов фактически нет.
-	Ты обязан все 12 часов буквально бегать по всему складу чтобы хоть что-то заработать.Проработал ровно 1 день.</p>
-	<h2>Подработка на съемках</h2>
-    <img src="https://ic.pics.livejournal.com/vladimirtan/77915656/1206209/1206209_900.jpg" alt="Работа">
-	<p>Подработка интересная но из обещанных 2-3 часов работы я и Влад ишачили в ливень 6 часов.</p>
-	<h2>Инструктор сапов</h2>
-    <img src="https://avatars.mds.yandex.net/get-altay/4737312/2a0000017b76cfd14d8b3b83c76c1d97b971/XXXL" alt="Работа">
-	<p>Самая лучшая работа за лето,единственный минус за 2 недели сменя слезло 3 слоя кожи.</p>
+    <p>Я работал не так много где но мне есть что рассказать и дать свою рецензию :)</p>
+    
+    <h3>Склад Ламода</h3>
+    <img src="https://cdn0.youla.io/files/images/720_720_out/61/ab/61ab896857407f2d9b7ced92-1.jpg" alt="Работа на складе">
+    <p>Самая тяжелая и неблагодарная работа за всё лето, мне хватило одного дня чтобы этого понять, 12-часовая смена без малейшей возможности присесть, перерывов фактически нет. Ты обязан все 12 часов буквально бегать по всему складу чтобы хоть что-то заработать. Проработал ровно 1 день.</p>
+    
+    <h3>Подработка на съемках</h3>
+    <img src="https://ic.pics.livejournal.com/vladimirtan/77915656/1206209/1206209_900.jpg" alt="Подработка на съемках">
+    <p>Подработка интересная но из обещанных 2-3 часов работы я и Влад ишачили в ливень 6 часов.</p>
+    
+    <h3>Инструктор сапов</h3>
+    <img src="https://avatars.mds.yandex.net/get-altay/4737312/2a0000017b76cfd14d8b3b83c76c1d97b971/XXXL" alt="Инструктор сапов">
+    <p>Самая лучшая работа за лето, единственный минус за 2 недели смены слезло 3 слоя кожи.</p>
   </section>
 
   <section id="it">
     <h2>Поездки</h2>
-    <p>Этим летом я поехал в деревню к бабушке. Дорога заняла несколько часов, но стоила того — уже по пути из окна поезда открывались красивые поля и леса.
-
-В деревне меня встретил запах свежего сена и тёплый деревенский воздух. По утрам я просыпался под пение петухов, помогал бабушке в огороде и ходил купаться на речку. Вечерами мы всей семьёй собирались за большим столом, ели вкусные домашние блюда и рассказывали истории.
-
-Особенно мне запомнились прогулки по лесу: там было тихо, только слышались птицы и шелест листвы. Я нашёл несколько грибов, а ещё увидел ёжика, который прятался в траве.
-
-Эта поездка подарила мне ощущение спокойствия и уюта. В деревне время идёт медленнее, и можно по-настоящему отдохнуть от городской суеты..</p>
-    <img src="https://erzrf.ru/images/hnphoto/21411738001HNPHOTO.jpg" alt="Поездки">
+    <p>Этим летом я поехал в деревню к бабушке. Дорога заняла несколько часов, но стоила того — уже по пути из окна поезда открывались красивые поля и леса.</p>
+    <p>В деревне меня встретил запах свежего сена и тёплый деревенский воздух. По утрам я просыпался под пение петухов, помогал бабушке в огороде и ходил купаться на речку. Вечерами мы всей семьёй собирались за большим столом, ели вкусные домашние блюда и рассказывали истории.</p>
+    <p>Особенно мне запомнились прогулки по лесу: там было тихо, только слышались птицы и шелест листвы. Я нашёл несколько грибов, а ещё увидел ёжика, который прятался в траве.</p>
+    <p>Эта поездка подарила мне ощущение спокойствия и уюта. В деревне время идёт медленнее, и можно по-настоящему отдохнуть от городской суеты.</p>
+    <img src="https://erzrf.ru/images/hnphoto/21411738001HNPHOTO.jpg" alt="Деревенский пейзаж">
   </section>
+  
   <footer>
-    <p>© 2025 Мой летний сайт</p>
+    <p>© 2025 Летние хроники | Тёмное фэнтези</p>
   </footer>
 
   <script>
@@ -134,7 +339,7 @@
     window.addEventListener("scroll", () => {
       let current = "";
       sections.forEach(section => {
-        const sectionTop = section.offsetTop - 70;
+        const sectionTop = section.offsetTop - 100;
         const sectionHeight = section.clientHeight;
         if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
           current = section.getAttribute("id");
@@ -147,6 +352,28 @@
           link.classList.add("active");
         }
       });
+    });
+
+    // Плавное появление секций при скролле
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+      section.style.opacity = "0";
+      section.style.transform = "translateY(20px)";
+      section.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+      observer.observe(section);
     });
   </script>
 </body>
